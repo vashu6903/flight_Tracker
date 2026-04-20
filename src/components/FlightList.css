@@ -1,0 +1,61 @@
+/* ─── FlightList ─── */
+.flight-list {
+  animation: fade-in-up 0.5s ease-out;
+}
+
+.flight-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.flight-list-title {
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flight-count {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  background: rgba(148, 163, 184, 0.08);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* ─── Single Column Layout (scrollable panel) ─── */
+.flight-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ─── Empty State ─── */
+.flight-list-empty {
+  text-align: center;
+  padding: 60px 20px;
+  animation: fade-in 0.5s ease-out;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.flight-list-empty h3 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.flight-list-empty p {
+  color: var(--text-secondary);
+  max-width: 400px;
+  margin: 0 auto;
+  font-size: 0.9rem;
+}

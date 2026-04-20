@@ -1,0 +1,170 @@
+/* ─── FlightCard ─── */
+.flight-card {
+  padding: 24px;
+  animation: fade-in-up 0.5s ease-out both;
+  cursor: default;
+  overflow: hidden;
+}
+
+/* ─── Header ─── */
+.flight-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.airline-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.airline-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flight-number {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-glow);
+  padding: 3px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ─── Route Timeline ─── */
+.flight-route {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.route-point {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.route-point.departure {
+  text-align: left;
+}
+.route-point.arrival {
+  text-align: right;
+}
+
+.route-time {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.route-iata {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.route-city {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.route-date {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* ─── Timeline Connector ─── */
+.route-connector {
+  flex-shrink: 0;
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.connector-line {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--success), var(--accent), var(--danger));
+  border-radius: 2px;
+  position: relative;
+  opacity: 0.6;
+}
+
+.connector-plane {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.9rem;
+  filter: drop-shadow(0 0 4px var(--accent));
+  animation: fly-across 3s ease-in-out infinite;
+}
+
+.connector-duration {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* ─── Details Chips ─── */
+.flight-details {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.detail-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(148, 163, 184, 0.06);
+  border-radius: 6px;
+  font-size: 0.75rem;
+}
+
+.detail-label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.detail-value {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.delay-chip {
+  background: var(--warning-bg);
+}
+.delay-chip .detail-value {
+  color: var(--warning);
+}

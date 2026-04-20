@@ -1,0 +1,113 @@
+/* ─── HomePage ─── */
+.home-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Dark gradient overlay on top of background map */
+.home-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at center, rgba(6, 11, 24, 0.3) 0%, rgba(6, 11, 24, 0.85) 70%),
+    linear-gradient(180deg, rgba(6, 11, 24, 0.5) 0%, rgba(6, 11, 24, 0.95) 100%);
+  pointer-events: none;
+}
+
+/* ─── Hero Content ─── */
+.home-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 80px 20px 40px;
+  max-width: 720px;
+  width: 100%;
+}
+
+.hero-text {
+  text-align: center;
+  animation: fade-in-up 0.6s ease-out;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+  line-height: 1.1;
+}
+
+.hero-highlight {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ─── Feature Pills ─── */
+.feature-pills {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fade-in-up 0.8s ease-out;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: rgba(15, 23, 50, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  transition: all var(--transition-base);
+}
+.pill:hover {
+  border-color: var(--border-accent);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.pill-icon {
+  font-size: 1rem;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .home-content {
+    padding: 100px 16px 32px;
+  }
+  .hero-title {
+    font-size: 2rem;
+  }
+  .hero-subtitle {
+    font-size: 0.9rem;
+  }
+  .feature-pills {
+    gap: 8px;
+  }
+  .pill {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+  }
+}

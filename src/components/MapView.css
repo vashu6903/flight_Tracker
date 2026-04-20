@@ -1,0 +1,108 @@
+/* ─── MapView ─── */
+.map-container {
+  width: 100%;
+  height: 450px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+/* Background map (dimmed for homepage hero) */
+.map-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  opacity: 0.35;
+  z-index: 0;
+}
+
+/* ─── Custom Pulsing Markers ─── */
+.pulsing-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.marker-pin {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marker-pulse {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: marker-pulse-anim 2s ease-out infinite;
+}
+
+@keyframes marker-pulse-anim {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0;
+  }
+}
+
+/* ─── Popup Styling ─── */
+.leaflet-popup-content-wrapper {
+  background: rgba(12, 18, 40, 0.95) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: var(--shadow-lg) !important;
+  backdrop-filter: blur(10px);
+}
+
+.leaflet-popup-tip {
+  background: rgba(12, 18, 40, 0.95) !important;
+}
+
+.map-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-sans);
+}
+
+.map-popup strong {
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.map-popup span {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.popup-name {
+  font-size: 0.7rem !important;
+  color: var(--text-muted) !important;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .map-container:not(.map-background) {
+    height: 300px;
+    border-radius: var(--radius-md);
+  }
+}
